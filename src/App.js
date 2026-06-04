@@ -1,24 +1,44 @@
-import logo from './logo.svg';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import TasksPage from './pages/TasksPage';
+import TaskDetailPage from './pages/TaskDetailPage';
+import useTasks from './hooks/useTasks';
 import './App.css';
 
 function App() {
+  const { tasks, addTask, toggleTask, deleteTask, getTaskById, progress } =
+    useTasks();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <nav>
+          <Link to="/">Головна</Link>
+          <Link to="/tasks">Задачі</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route
+            path="/tasks"
+            element={
+              <TasksPage
+                tasks={tasks}
+                addTask={addTask}
+                toggleTask={toggleTask}
+                deleteTask={deleteTask}
+                progress={progress}
+              />
+            }
+          />
+          <Route
+            path="/task/:id"
+            element={<TaskDetailPage getTaskById={getTaskById} />}
+          />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
