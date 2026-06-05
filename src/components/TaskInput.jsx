@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { observer } from 'mobx-react-lite';
+import taskStore from '../stores/taskStore';
 
-const TaskInput = ({ onAddTask }) => {
+const TaskInput = observer(() => {
   const [value, setValue] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onAddTask(value);
+    taskStore.addTask(value);
     setValue('');
   };
 
@@ -20,6 +22,6 @@ const TaskInput = ({ onAddTask }) => {
       <button type="submit">Додати</button>
     </form>
   );
-};
+});
 
 export default TaskInput;

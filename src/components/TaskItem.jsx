@@ -1,17 +1,19 @@
 import React from 'react';
+import { observer } from 'mobx-react-lite';
 import { useNavigate } from 'react-router-dom';
+import taskStore from '../stores/taskStore';
 
-const TaskItem = ({ task, onToggle, onDelete }) => {
+const TaskItem = observer(({ task }) => {
   const navigate = useNavigate();
 
   const handleToggle = (e) => {
     e.stopPropagation();
-    onToggle(task.id);
+    taskStore.toggleTask(task.id);
   };
 
   const handleDelete = (e) => {
     e.stopPropagation();
-    onDelete(task.id);
+    taskStore.deleteTask(task.id);
   };
 
   const handleNavigate = () => {
@@ -34,6 +36,6 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
       </button>
     </li>
   );
-};
+});
 
 export default TaskItem;

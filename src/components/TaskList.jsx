@@ -1,17 +1,14 @@
 import React from 'react';
+import { observer } from 'mobx-react-lite';
 import TaskItem from './TaskItem';
+import taskStore from '../stores/taskStore';
 
-const TaskList = ({ tasks, onToggle, onDelete }) => (
+const TaskList = observer(() => (
   <ul id="taskList">
-    {tasks.map((task) => (
-      <TaskItem
-        key={task.id}
-        task={task}
-        onToggle={onToggle}
-        onDelete={onDelete}
-      />
+    {taskStore.tasks.map((task) => (
+      <TaskItem key={task.id} task={task} />
     ))}
   </ul>
-);
+));
 
 export default TaskList;

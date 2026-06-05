@@ -1,9 +1,11 @@
 import React from 'react';
+import { observer } from 'mobx-react-lite';
 import { useParams, Link } from 'react-router-dom';
+import taskStore from '../stores/taskStore';
 
-const TaskDetailPage = ({ getTaskById }) => {
+const TaskDetailPage = observer(() => {
   const { id } = useParams();
-  const task = getTaskById(parseInt(id, 10));
+  const task = taskStore.getTaskById(parseInt(id, 10));
 
   if (!task) {
     return (
@@ -31,6 +33,6 @@ const TaskDetailPage = ({ getTaskById }) => {
       <Link to="/tasks">← Повернутися до списку задач</Link>
     </div>
   );
-};
+});
 
 export default TaskDetailPage;
